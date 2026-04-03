@@ -1,0 +1,233 @@
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    text-align: center;
+    background: #0f0f0f;
+    overflow-x: hidden;
+}
+
+/* Animated background */
+.bg-animation {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 20%, #00ffcc22, transparent),
+                radial-gradient(circle at 80% 80%, #ff00ff22, transparent);
+    animation: moveBg 10s infinite alternate;
+    z-index: -1;
+}
+
+@keyframes moveBg {
+    0% { transform: translate(0,0); }
+    100% { transform: translate(50px,50px); }
+}
+
+/* Container */
+.container {
+    margin-top: 60px;
+}
+
+/* Title */
+.title {
+    font-size: 3rem;
+    background: linear-gradient(90deg, #00ffcc, #ff00ff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+/* Subtitle */
+.subtitle {
+    color: #aaa;
+}
+
+/* Upload Box */
+.upload-box {
+    margin: 30px auto;
+    padding: 40px;
+    border: 2px dashed #444;
+    border-radius: 20px;
+    width: 320px;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+.upload-box:hover {
+    border-color: #00ffcc;
+    transform: scale(1.03);
+}
+
+/* Button */
+.btn {
+    margin-top: 20px;
+    padding: 12px 30px;
+    border-radius: 30px;
+    border: none;
+    background: linear-gradient(90deg, #00ffcc, #ff00ff);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.1);
+}
+
+/* Result */
+.result-box {
+    margin-top: 30px;
+    font-size: 1.5rem;
+}
+
+.real {
+    color: #00ff88;
+}
+
+.fake {
+    color: #ff4d4d;
+}
+
+/* Team */
+.team-section {
+    margin-top: 50px;
+}
+
+.team-grid {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.member {
+    background: rgba(255,255,255,0.05);
+    padding: 15px 25px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+.member:hover {
+    transform: translateY(-10px) scale(1.05);
+}
+
+.name {
+    font-weight: bold;
+}
+
+.id {
+    color: #aaa;
+}
+
+/* Footer */
+footer {
+    margin-top: 40px;
+    color: #777;
+}
+/* Preview */
+#preview-container img,
+#preview-container video {
+    box-shadow: 0 0 15px rgba(0,255,204,0.3);
+}
+
+/* Loading */
+#loading {
+    margin-top: 20px;
+    font-size: 1.2rem;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0% { opacity: 0.3; }
+    50% { opacity: 1; }
+    100% { opacity: 0.3; }
+}
+
+/* Reset button */
+.reset-btn {
+    background: #444;
+    margin-left: 10px;
+}
+
+.reset-btn:hover {
+    background: #666;
+}
+/* 🔥 Smooth global transitions */
+* {
+    transition: all 0.3s ease;
+}
+
+/* ✨ Fade-in animation */
+.fade-in {
+    opacity: 0;
+    transform: translateY(15px);
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 🎬 Preview animation */
+#preview-container {
+    opacity: 0;
+    transform: scale(0.95);
+    transition: 0.4s ease;
+}
+
+#preview-container.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* ⏳ Better loading animation */
+#loading {
+    margin-top: 20px;
+    font-size: 1.2rem;
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+}
+
+.loading-dot {
+    width: 8px;
+    height: 8px;
+    background: #00ffcc;
+    border-radius: 50%;
+    animation: bounce 1s infinite ease-in-out;
+}
+
+.loading-dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.loading-dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes bounce {
+    0%, 80%, 100% {
+        transform: scale(0);
+    }
+    40% {
+        transform: scale(1);
+    }
+}
+
+/* 🔥 Button smoothness */
+.btn {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn:hover {
+    transform: scale(1.08);
+}
+
+/* 🎯 Result animation */
+.result-box {
+    animation: fadeInUp 0.6s ease;
+}

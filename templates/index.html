@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Deepfake Detector AI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;700;900&family=DM+Sans&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            background: #05070f;
+            color: white;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            padding: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Exo 2';
+            font-size: 2.5rem;
+            color: #00f5ff;
+        }
+
+        .upload-box {
+            border: 2px dashed #00f5ff;
+            padding: 40px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        .upload-box:hover {
+            background: rgba(0,245,255,0.05);
+        }
+
+        input {
+            display: none;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #00f5ff;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .preview {
+            margin-top: 20px;
+        }
+
+        img, video {
+            max-width: 100%;
+            border-radius: 10px;
+        }
+
+        .loading {
+            margin-top: 20px;
+            display: none;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #00f5ff;
+            width: 0%;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .real {
+            background: rgba(0,255,136,0.2);
+        }
+
+        .fake {
+            background: rgba(255,0,0,0.2);
+        }
+
+        .confidence-bar {
+            margin-top: 10px;
+            height: 8px;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .confidence-fill {
+            height: 100%;
+            background: #00f5ff;
+        }
+
+        .error {
+            color: red;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Deepfake Detector AI</h1>
+
+    <form method="POST" enctype="multipart/form-data" id="form">
+
+        <div class="upload-box" onclick="fileInput.click()">
+            <p>Click or Drag File</p>
+            <input type="file" name="file" id="fileInput" accept="image/*,video/*" required>
+        </div>
+
+        <div id="error" class="error"></div>
+
+        <div class="preview">
+            <img id="imgPreview" style="display:none;">
+            <video id="vidPreview" controls style="display:none;"></video>
+        </div>
+
+        <button type="submit">Analyze</button>
+
+    </form>
+
+    <div class="loading" id="loading">
+        <p>Analyzing...</p>
+        <div class="progress-bar" id="progress"></div>
+    </div>
+
+    {% if result %}
+    <div class="result {{ 'real' if 'REAL' in result else 'fake' }}">
+        <h2>{{ result }}</h2>
+
+        {% if confidence %}
+        <p>Confidence: {{ confidence }}%</p>
+
+        <div class="confidence-bar">
+            <div class="confidence-fill" style="width: {{ confidence }}%"></div>
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+
+</div>
+
+<script>
+
+const input = document.getElementById("fileInput");
+const img = document.getElementById("imgPreview");
+const vid = document.getElementById("vidPreview");
+const error = document.getElementById("error");
+
+input.addEventListener("change", function() {
+    const file = this.files[0];
+
+    if (!file) return;
+
+    // VALIDATION
+    if (file.size > 20 * 1024 * 1024) {
+        error.innerText = "File too large (Max 20MB)";
+        return;
+    }
+
+    error.innerText = "";
+
+    const url = URL.createObjectURL(file);
+
+    if (file.type.startsWith("image")) {
+        img.src = url;
+        img.style.display = "block";
+        vid.style.display = "none";
+    } else {
+        vid.src = url;
+        vid.style.display = "block";
+        img.style.display = "none";
+    }
+});
+
+
+// FAKE PROGRESS (better UX)
+document.getElementById("form").addEventListener("submit", function() {
+    document.getElementById("loading").style.display = "block";
+
+    let progress = 0;
+    const bar = document.getElementById("progress");
+
+    const interval = setInterval(() => {
+        progress += Math.random() * 15;
+        bar.style.width = progress + "%";
+
+        if (progress >= 100) clearInterval(interval);
+    }, 300);
+});
+
+</script>
+
+</body>
+</html>
